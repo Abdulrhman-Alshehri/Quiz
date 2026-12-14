@@ -1,0 +1,23 @@
+/* Ablaj (MhrfType), the brand typeface, for Arabic and English alike.
+   Regular, SemiBold (the glass buttons) and Bold; woff2 made from the brand's .otf files. */
+@font-face {
+  font-family: 'Ablaj';
+  src: url('./assets/fonts/Ablaj-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Ablaj';
+  src: url('./assets/fonts/Ablaj-SemiBold.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Ablaj';
+  src: url('./assets/fonts/Ablaj-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
