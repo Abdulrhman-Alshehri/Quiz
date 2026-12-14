@@ -11,6 +11,7 @@ import { Timer, timerState } from '../components/Timer';
 import { ConnectionBadge, Notice, Spinner, VisuallyHidden } from '../components/ui';
 import { count, optionLetters, percent, points, seconds, typeLabel } from '../utils/format';
 import { Btn } from '../components/Btn';
+import { SHOWDOWN_MS, useShowClock } from '../components/Showdown';
 
 export default function Play({ query }) {
   const sessionId = query.get('s') || lastSeatSessionId();
@@ -53,6 +54,14 @@ function Game({ seat }) {
   // While a chapter runs, the standing counts that chapter's points only (each chapter
   // starts from zero); when the session ends it is the total of all chapters.
   const chapterScope = state?.standingScope === 'chapter';
+  // The big screen reveals 3rd, 2nd and 1st one by one; keep this phone's rank back until
+  // first place is out, so nobody's phone spoils the showdown.
+  const feedPhase = state?.session?.phase;
+  const showKey =
+    feedPhase === 'chapter_results' || feedPhase === 'ended'
+      ? `${state.session.id}:${feedPhase}:${state.session.activeChapterId || ''}`
+      : null;
+  const holdRank = useShowClock(showKey, SHOWDOWN_MS) < SHOWDOWN_MS;
 
   // One send per question launch. The key includes the start time so a question
   // replayed after a chapter reset can be answered again.
@@ -106,7 +115,7 @@ function Game({ seat }) {
     body = <Spinner label="جارٍ الاتصال بالمسابقة…" />;
   } else {
     if (phase === 'ended') {
-      body = <FinalView state={state} standing={standing} />;
+      body = <FinalView state={state} standing={standing} holdRank={holdRank} />;
     } else if (phase === 'question' && state.question) {
       const launchKey = `${state.question.id}@${state.question.startedAt}`;
       body = (
@@ -125,7 +134,7 @@ function Game({ seat }) {
     } else if (phase === 'chapter_intro' && active) {
       body = <ChapterIntro chapter={active} />;
     } else if (phase === 'chapter_results' && active) {
-      body = <ChapterResults chapter={active} state={state} standing={standing} chapterScope={chapterScope} />;
+      body = <ChapterResults chapter={active} state={state} standing={standing} chapterScope={chapterScope} holdRank={holdRank} />;
     } else {
       body = <WaitingRoom state={state} />;
     }
@@ -145,7 +154,7 @@ function Game({ seat }) {
           <span className="hud__score">
             <strong>{points(standing?.totalPoints ?? 0)}</strong> {chapterScope ? 'نقطة في هذا الفصل' : 'نقطة'}
           </span>
-          {standing?.rank && state && standing.answeredCount + standing.timedOutCount > 0 && (
+          {!holdRank && standing?.rank && state && standing.answeredCount + standing.timedOutCount > 0 && (
             <span className="hud__rank">
               {chapterScope ? 'مركزك في الفصل' : 'المركز'} {standing.rank} من {state.participantCount}
             </span>
@@ -427,7 +436,7 @@ function ChapterIntro({ chapter }) {
   );
 }
 
-function ChapterStats({ chapter, standing, chapterScope, count: total }) {
+function ChapterStats({ chapter, standing, chapterScope, holdRank, count: total }) {
   const s = chapter.stats || {};
   const questions = chapter.questionCount || 0;
   const correct = s.correct || 0;
@@ -460,7 +469,7 @@ function ChapterStats({ chapter, standing, chapterScope, count: total }) {
         <div>
           <dt>{chapterScope ? 'ترتيبك في الفصل' : 'الترتيب العام'}</dt>
           <dd>
-            {standing.rank} من {total}
+            {holdRank ? '…' : `${standing.rank} من ${total}`}
           </dd>
         </div>
       )}
@@ -468,12 +477,13 @@ function ChapterStats({ chapter, standing, chapterScope, count: total }) {
   );
 }
 
-function ChapterResults({ chapter, state, standing, chapterScope }) {
+function ChapterResults({ chapter, state, standing, chapterScope, holdRank }) {
   return (
     <section className="results">
       <p className="intro__num">اكتمل الفصل {chapter.order}</p>
       <h1 className="h1">{chapter.title}</h1>
-      <ChapterStats chapter={chapter} standing={standing} chapterScope={chapterScope} count={state.participantCount} />
+      {holdRank && <p className="showtime">الترتيب يُعلن الآن على الشاشة الكبيرة. انظر إليها!</p>}
+      <ChapterStats chapter={chapter} standing={standing} chapterScope={chapterScope} holdRank={holdRank} count={state.participantCount} />
       <ChapterList chapters={state.chapters} activeId={null} />
     </section>
   );
@@ -529,7 +539,7 @@ function ChapterList({ chapters, activeId }) {
   );
 }
 
-function FinalView({ state, standing }) {
+function FinalView({ state, standing, holdRank }) {
   const totalQuestions = state.chapters.reduce((n, c) => n + (c.questionCount || 0), 0);
   return (
     <section className="final">
@@ -540,10 +550,14 @@ function FinalView({ state, standing }) {
       {standing ? (
         <>
           <p className="final__label">ترتيبك النهائي</p>
-          <p className="final__rank">
-            {standing.rank}
-            <span> من {state.participantCount}</span>
-          </p>
+          {holdRank ? (
+            <p className="showtime">الفائزون يُعلنون الآن على الشاشة الكبيرة. انظر إليها!</p>
+          ) : (
+            <p className="final__rank">
+              {standing.rank}
+              <span> من {state.participantCount}</span>
+            </p>
+          )}
           <dl className="stats">
             <div>
               <dt>مجموع النقاط</dt>

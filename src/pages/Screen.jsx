@@ -9,6 +9,7 @@ import { OptionTile } from '../components/Options';
 import { Plate } from '../components/Plate';
 import { QrCode } from '../components/QrCode';
 import { Leaderboard } from '../components/Leaderboard';
+import { Showdown } from '../components/Showdown';
 import { Timer, timerState } from '../components/Timer';
 import { ConnectionBadge, Spinner } from '../components/ui';
 import { count, typeLabel } from '../utils/format';
@@ -69,7 +70,18 @@ export default function Screen({ code }) {
 
   let view;
   if (session.phase === 'ended') {
-    view = { blue: true, body: <FinalBoard data={data} /> };
+    view = {
+      blue: true,
+      body: (
+        <Showdown
+          rows={data.leaderboard || []}
+          total={data.participantCount}
+          playKey={`${session.id}:ended`}
+          kicker="مجموع كل الفصول"
+          title="النتائج النهائية"
+        />
+      ),
+    };
   } else if (session.phase === 'question' && data.question) {
     view = { ...questionBand(), body: <QuestionBoard data={data} now={now} /> };
   } else if (session.phase === 'reveal' && data.question) {
@@ -78,10 +90,16 @@ export default function Screen({ code }) {
     view = { blue: true, body: <ChapterBoard data={data} /> };
   } else if (session.phase === 'chapter_results' && data.chapter) {
     view = {
-      heading: true,
-      title: `اكتمل الفصل ${data.chapter.order}`,
-      subtitle: data.chapter.title,
-      body: <StandingsBoard data={data} />,
+      blue: true,
+      body: (
+        <Showdown
+          rows={data.leaderboard || []}
+          total={data.participantCount}
+          playKey={`${session.id}:results:${data.chapter.id}`}
+          kicker={`اكتمل الفصل ${data.chapter.order}: ${data.chapter.title}`}
+          title={data.leaderboardScope === 'chapter' ? 'نتائج هذا الفصل' : 'لوحة الصدارة'}
+        />
+      ),
     };
   } else if (!anyPlayed) {
     view = { blue: true, body: <Lobby data={data} url={url} upcoming={upcoming} /> };
@@ -279,35 +297,6 @@ function StandingsBoard({ data }) {
         <p className="standings__scope">ترتيب هذا الفصل فقط. المجموع الكلي يظهر في نهاية المسابقة.</p>
       )}
       <Leaderboard rows={data.leaderboard} total={data.participantCount} />
-    </section>
-  );
-}
-
-function FinalBoard({ data }) {
-  const rows = data.leaderboard || [];
-  const podium = rows.slice(0, 3);
-  const rest = rows.slice(3);
-  const order = [podium[1], podium[0], podium[2]].filter(Boolean);
-  return (
-    <section className="final-board">
-      <h1 className="screen__headline">النتائج النهائية</h1>
-      <p className="screen__sub">شكرًا لمشاركتكم</p>
-      {podium.length > 0 ? (
-        <ol className="podium" aria-label="المراكز الثلاثة الأولى">
-          {order.map((r) => (
-            <li key={r.rank} className={`podium__place podium__place--${r.rank}`}>
-              <span className="podium__name">
-                <bdi>{r.displayName}</bdi>
-              </span>
-              <span className="podium__pts">{r.totalPoints.toLocaleString('en-US')}</span>
-              <span className="podium__step">{r.rank}</span>
-            </li>
-          ))}
-        </ol>
-      ) : (
-        <p className="screen__sub">لم تُسجل أي إجابات في هذه الجلسة.</p>
-      )}
-      {rest.length > 0 && <Leaderboard rows={rest} total={Math.max(0, data.participantCount - 3)} compact />}
     </section>
   );
 }

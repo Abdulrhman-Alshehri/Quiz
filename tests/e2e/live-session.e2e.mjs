@@ -49,7 +49,9 @@ async function answerOn(page, ids, timeout = 40000) {
     return;
   }
   for (const id of ids) await page.locator(`.opt[data-option="${id}"]`).click();
-  await page.getByRole('button', { name: /تأكيد الإجابة/ }).click();
+  // The glass button swells under the pointer on purpose, so Playwright never sees it "stable"
+  // while the mouse rests on it; a phone's tap has no hover. Skip that check, not the click.
+  await page.getByRole('button', { name: /تأكيد الإجابة/ }).click({ force: true });
 }
 
 // If this machine reaches the internet through a proxy, hand it to Chromium
@@ -203,9 +205,11 @@ try {
   const correctText = await p1.page.locator('.stats > div').first().innerText();
   check(`chapter results: Majid answered ${perChapter} of ${perChapter} correctly`, new RegExp(`${perChapter} من ${perChapter}`).test(correctText), correctText);
   await shot(p1.page, '15-phone-chapter-results');
-  await screen.getByRole('heading', { name: 'اكتمل الفصل 1' }).waitFor({ timeout: 15000 });
-  const top = await screen.locator('.board__row').first().innerText();
-  check('screen: leaderboard ranks Majid first', /Majid/.test(top), top);
+  // The big screen reveals 3rd, 2nd and then 1st (the showdown); first place is out after about 9 s.
+  await screen.getByRole('heading', { name: 'نتائج هذا الفصل' }).waitFor({ timeout: 15000 });
+  await screen.locator('.showdown__place--1.is-shown').waitFor({ timeout: 20000 });
+  const top = await screen.locator('.showdown__place--1 .showdown__name').innerText();
+  check('screen: the showdown puts Majid in first place', /Majid/.test(top), top);
   await shot(screen, '16-screen-leaderboard');
   await admin.getByLabel(/الوضع التلقائي/).uncheck();
   await shot(admin, '17-admin-console-after-chapter');
@@ -238,9 +242,13 @@ try {
   await admin.getByRole('button', { name: 'إنهاء الجلسة', exact: true }).click();
   await admin.getByRole('alertdialog').getByRole('button', { name: 'إنهاء الجلسة', exact: true }).click();
   await p2.page.getByText('ترتيبك النهائي').waitFor({ timeout: 15000 });
-  check('phones show final position after the session ends', true);
+  // Phones keep the rank back while the big screen reveals the podium, then show it.
+  const held = await p2.page.locator('.showtime').isVisible();
+  await p2.page.locator('.final__rank').waitFor({ timeout: 20000 });
+  check('phones hold the final rank during the showdown, then show it', held);
   await shot(p2.page, '18-phone-final');
   await screen.getByRole('heading', { name: 'النتائج النهائية' }).waitFor({ timeout: 15000 });
+  await screen.locator('.showdown__rest.is-shown, .showdown__place--1.is-shown').first().waitFor({ timeout: 20000 });
   await shot(screen, '19-screen-final');
 
   const late = await browser.newContext({ viewport: { width: 390, height: 844 } });

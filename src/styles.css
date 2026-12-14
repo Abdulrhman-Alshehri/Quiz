@@ -2787,7 +2787,7 @@ body:has(.surface-blue) {
    QR code, so they are white tinted glass (their own white background is the tint). */
 .tile[data-glass-host],
 .qboard__side[data-glass-host],
-.board__row[data-glass-host] {
+.board__row[data-glass-host]:not(.bg-white) {
   border-color: transparent;
   background: transparent;
   box-shadow: none;
@@ -2815,4 +2815,243 @@ body:has(.surface-blue) {
   color: var(--muted);
   font-size: clamp(15px, 1.2vw, 22px);
   text-align: center;
+}
+
+/* ---------- results showdown (big screen) ----------
+   A build-up under sweeping lights, then third, second, a drum roll, first with
+   confetti, then the rest (components/Showdown.jsx sets the stage classes). */
+.showdown {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(8px, 1.6vh, 20px);
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  color: #fff;
+  text-align: center;
+  isolation: isolate;
+}
+.showdown__lights {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(22vmax 60vmax at 30% -10%, rgba(255, 255, 255, 0.22), transparent 70%),
+    radial-gradient(22vmax 60vmax at 70% -10%, rgba(207, 224, 255, 0.22), transparent 70%);
+  animation: showdown-sweep 2.6s ease-in-out infinite alternate;
+  transition: opacity 1s ease;
+}
+.showdown.is-first .showdown__lights,
+.showdown.is-instant .showdown__lights {
+  animation: none;
+  opacity: 0.5;
+}
+@keyframes showdown-sweep {
+  from {
+    transform: translateX(-12vw) rotate(-4deg);
+  }
+  to {
+    transform: translateX(12vw) rotate(4deg);
+  }
+}
+.showdown__head {
+  display: grid;
+  gap: 4px;
+}
+.showdown__kicker {
+  margin: 0;
+  color: var(--blue-soft);
+  font: 700 clamp(16px, 1.5vw, 28px) / 1.3 var(--font);
+}
+.showdown__title {
+  margin: 0;
+  font: 700 clamp(30px, 3.6vw, 68px) / 1.15 var(--font);
+}
+.showdown__tease {
+  min-height: 1.3em;
+  margin: 0;
+  font: 700 clamp(26px, 3vw, 56px) / 1.3 var(--font);
+  color: #fff;
+}
+.showdown.is-build .showdown__tease {
+  animation: showdown-pulse 0.9s ease-in-out infinite alternate;
+}
+.showdown.is-drum .showdown__tease {
+  color: var(--amber);
+  animation: showdown-shake 0.12s linear infinite;
+}
+.showdown.is-third .showdown__tease,
+.showdown.is-second .showdown__tease,
+.showdown.is-first .showdown__tease {
+  visibility: hidden;
+}
+@keyframes showdown-pulse {
+  from {
+    transform: scale(0.96);
+    opacity: 0.7;
+  }
+  to {
+    transform: scale(1.04);
+    opacity: 1;
+  }
+}
+@keyframes showdown-shake {
+  0% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(-3px, 1px);
+  }
+  50% {
+    transform: translate(2px, -2px);
+  }
+  75% {
+    transform: translate(3px, 2px);
+  }
+}
+.showdown__podium {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: clamp(14px, 2.4vw, 48px);
+  width: 100%;
+  margin: auto 0 0;
+  padding: 0;
+  list-style: none;
+}
+.showdown__place {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: clamp(8px, 1.4vh, 16px);
+  width: clamp(170px, 22vw, 380px);
+}
+.showdown__card-wrap {
+  min-height: clamp(96px, 14vh, 180px);
+  display: flex;
+  align-items: flex-end;
+}
+.showdown__card {
+  display: grid;
+  gap: 4px;
+  width: 100%;
+  padding: clamp(10px, 1.4vw, 22px) clamp(12px, 1.4vw, 24px);
+  color: var(--ink);
+  opacity: 0;
+  transform: translateY(40px) scale(0.7);
+  filter: blur(8px);
+  transition: opacity 0.5s ease, transform 0.8s cubic-bezier(0.2, 1.5, 0.4, 1), filter 0.5s ease;
+}
+.showdown__place.is-shown .showdown__card {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+.showdown__name {
+  font: 700 clamp(20px, 2.2vw, 44px) / 1.25 var(--font);
+  overflow-wrap: anywhere;
+}
+.showdown__pts {
+  color: var(--blue);
+  font: 700 clamp(26px, 2.8vw, 56px) / 1 var(--font);
+  font-variant-numeric: tabular-nums;
+}
+.showdown__meta {
+  color: var(--ink-muted);
+  font-size: clamp(14px, 1.1vw, 20px);
+}
+.showdown__step {
+  display: grid;
+  place-items: center;
+  border-radius: 16px 16px 0 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0.08));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  transform: scaleY(0.12);
+  transform-origin: bottom;
+  transition: transform 0.9s cubic-bezier(0.2, 1.3, 0.4, 1);
+}
+.showdown__place.is-shown .showdown__step {
+  transform: none;
+}
+.showdown__place--1 .showdown__step {
+  height: clamp(120px, 22vh, 270px);
+  background: linear-gradient(180deg, rgba(251, 191, 36, 0.75), rgba(245, 158, 11, 0.25));
+  box-shadow: 0 0 60px rgba(251, 191, 36, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+.showdown__place--2 .showdown__step {
+  height: clamp(90px, 15vh, 200px);
+}
+.showdown__place--3 .showdown__step {
+  height: clamp(64px, 10vh, 140px);
+}
+.showdown__rank {
+  font: 700 clamp(44px, 5.4vw, 110px) / 1 var(--font);
+  opacity: 0;
+  transition: opacity 0.4s ease 0.4s;
+}
+.showdown__place.is-shown .showdown__rank {
+  opacity: 1;
+}
+/* The drum roll: first place's step rises halfway and trembles, still empty. */
+.showdown.is-drum .showdown__place--1 .showdown__step {
+  transform: scaleY(0.55);
+  animation: showdown-shake 0.12s linear infinite;
+}
+.showdown.is-first .showdown__place--1 .showdown__card {
+  box-shadow: 0 0 0 3px var(--amber), 0 0 50px rgba(251, 191, 36, 0.55);
+}
+.showdown__confetti {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.showdown__rest {
+  width: 100%;
+  max-width: 1100px;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.showdown__rest.is-shown {
+  opacity: 1;
+  transform: none;
+}
+.showdown__rest .board {
+  grid-template-columns: 1fr 1fr;
+}
+.showdown__rest .board__more {
+  grid-column: 1 / -1;
+  color: var(--blue-soft);
+}
+.showdown__empty {
+  margin: auto;
+  font-size: clamp(20px, 2vw, 36px);
+  color: var(--blue-soft);
+}
+.showdown.is-instant * {
+  transition: none !important;
+  animation: none !important;
+}
+
+/* Phones while the big screen runs its showdown: the rank waits, this says where to look. */
+.showtime {
+  margin: 8px 0 16px;
+  padding: 12px 16px;
+  border-radius: var(--radius);
+  background: rgba(245, 158, 11, 0.14);
+  color: inherit;
+  font-weight: 700;
+  animation: showdown-pulse 0.9s ease-in-out infinite alternate;
+}
+@media (prefers-reduced-motion: reduce) {
+  .showtime {
+    animation: none;
+  }
 }
