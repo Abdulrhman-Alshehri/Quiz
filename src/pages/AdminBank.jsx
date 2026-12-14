@@ -27,7 +27,6 @@ import { Modal } from '../components/Modal';
 import { OptionButton, Shape } from '../components/Options';
 import { Notice, Spinner } from '../components/ui';
 import AdminLogin from './AdminLogin';
-import { Btn } from '../components/Btn';
 
 // Question bank editor: chapters and questions are added, edited, reordered,
 // retired and restored one at a time. Every save is checked again by the
@@ -209,12 +208,14 @@ function BankEditor({ token, onSignOut }) {
             <Notice tone="success">البنك جاهز. أي جلسة جديدة ستستخدم هذه الأسئلة.</Notice>
           )}
           <div className="btn-row">
-            <Btn variant="primary"
-              disabled={busy || chapters.length>= limits.maxChapters}
+            <button
+              className="btn btn--primary"
+              type="button"
+              disabled={busy || chapters.length >= limits.maxChapters}
               onClick={() => setChapterEdit({ draft: { id: null, title: '', description: '', revision: null } })}
             >
               إضافة فصل
-            </Btn>
+            </button>
           </div>
           <details className="editor__files">
             <summary>الاستيراد من ملف والتنزيل</summary>
@@ -341,9 +342,9 @@ function EditorBar() {
       <Logo />
       <a className="admin__brand" href="#/admin">مسابقة NPS المباشرة</a>
       <span className="admin__where">تحرير بنك الأسئلة</span>
-      <Btn variant="quiet" href="#/admin">
+      <a className="btn btn--quiet" href="#/admin">
         العودة إلى الجلسات
-      </Btn>
+      </a>
     </header>
   );
 }
@@ -379,18 +380,18 @@ function ChapterCard({
           <p className="muted small">{count(c.questions.length, 'question')}</p>
         </div>
         <div className="chapter-card__actions">
-          <Btn variant="quiet" size="xs" disabled={busy || index === 0} onClick={() => onMove(-1)} aria-label={`نقل الفصل ${n} لأعلى`}>
+          <button className="btn btn--quiet btn--xs" type="button" disabled={busy || index === 0} onClick={() => onMove(-1)} aria-label={`نقل الفصل ${n} لأعلى`}>
             ↑
-          </Btn>
-          <Btn variant="quiet" size="xs" disabled={busy || last} onClick={() => onMove(1)} aria-label={`نقل الفصل ${n} لأسفل`}>
+          </button>
+          <button className="btn btn--quiet btn--xs" type="button" disabled={busy || last} onClick={() => onMove(1)} aria-label={`نقل الفصل ${n} لأسفل`}>
             ↓
-          </Btn>
-          <Btn variant="outline" size="s" disabled={busy} onClick={onEdit}>
+          </button>
+          <button className="btn btn--outline btn--s" type="button" disabled={busy} onClick={onEdit}>
             تعديل الفصل
-          </Btn>
-          <Btn variant="quiet" size="s" disabled={busy} onClick={onRetire}>
+          </button>
+          <button className="btn btn--quiet btn--s" type="button" disabled={busy} onClick={onRetire}>
             إيقاف الفصل
-          </Btn>
+          </button>
         </div>
       </div>
 
@@ -419,33 +420,35 @@ function ChapterCard({
               </p>
             </div>
             <div className="qrow__actions">
-              <Btn variant="quiet" size="xs" disabled={busy || j === 0} onClick={() => onMoveQuestion(q, -1)} aria-label={`نقل السؤال ${j + 1} لأعلى`}>
+              <button className="btn btn--quiet btn--xs" type="button" disabled={busy || j === 0} onClick={() => onMoveQuestion(q, -1)} aria-label={`نقل السؤال ${j + 1} لأعلى`}>
                 ↑
-              </Btn>
-              <Btn variant="quiet" size="xs"
+              </button>
+              <button
+                className="btn btn--quiet btn--xs"
+                type="button"
                 disabled={busy || j === c.questions.length - 1}
                 onClick={() => onMoveQuestion(q, 1)}
                 aria-label={`نقل السؤال ${j + 1} لأسفل`}
               >
                 ↓
-              </Btn>
-              <Btn variant="outline" size="xs" disabled={busy} onClick={() => onEditQuestion(q)} aria-label={`تعديل السؤال ${j + 1}`}>
+              </button>
+              <button className="btn btn--outline btn--xs" type="button" disabled={busy} onClick={() => onEditQuestion(q)} aria-label={`تعديل السؤال ${j + 1}`}>
                 تعديل
-              </Btn>
-              <Btn variant="quiet" size="xs" disabled={busy} onClick={() => onHistory(q)} aria-label={`سجل السؤال ${j + 1}`}>
+              </button>
+              <button className="btn btn--quiet btn--xs" type="button" disabled={busy} onClick={() => onHistory(q)} aria-label={`سجل السؤال ${j + 1}`}>
                 السجل
-              </Btn>
-              <Btn variant="quiet" size="xs" disabled={busy} onClick={() => onRetireQuestion(q)} aria-label={`إيقاف السؤال ${j + 1}`}>
+              </button>
+              <button className="btn btn--quiet btn--xs" type="button" disabled={busy} onClick={() => onRetireQuestion(q)} aria-label={`إيقاف السؤال ${j + 1}`}>
                 إيقاف
-              </Btn>
+              </button>
             </div>
           </li>
         ))}
       </ol>
       <div className="chapter-card__foot">
-        <Btn variant="outline" size="s" disabled={busy || full} onClick={onAddQuestion} aria-label={`إضافة سؤال إلى الفصل ${n}`}>
+        <button className="btn btn--outline btn--s" type="button" disabled={busy || full} onClick={onAddQuestion} aria-label={`إضافة سؤال إلى الفصل ${n}`}>
           إضافة سؤال
-        </Btn>
+        </button>
         {full && <span className="muted small">اكتمل الفصل ({limits.maxQuestionsPerChapter} أسئلة).</span>}
       </div>
     </section>
@@ -594,14 +597,15 @@ function QuestionForm({ initial, chapters, limits, busy, serverError, conflict, 
                     <span aria-hidden="true">صحيحة</span>
                   </label>
                   {!tf && (
-                    <Btn variant="quiet" size="xs"
-                      
+                    <button
+                      type="button"
+                      className="btn btn--quiet btn--xs"
                       disabled={draft.options.length <= minOptionsFor(draft.type, limits)}
                       onClick={() => change((d) => removeOption(d, o.id, limits))}
                       aria-label={`حذف الخيار ${letter}`}
                     >
                       حذف
-                    </Btn>
+                    </button>
                   )}
                 </li>
               );
@@ -609,13 +613,14 @@ function QuestionForm({ initial, chapters, limits, busy, serverError, conflict, 
           </ol>
           {!tf && (
             <div className="optedit__foot">
-              <Btn variant="outline" size="s"
-                
-                disabled={draft.options.length>= limits.maxOptions}
+              <button
+                type="button"
+                className="btn btn--outline btn--s"
+                disabled={draft.options.length >= limits.maxOptions}
                 onClick={() => change((d) => addOption(d, limits))}
               >
                 إضافة خيار
-              </Btn>
+              </button>
               <span className="muted small">
                 {count(draft.options.length, 'option')} من {limits.maxOptions} على الأكثر.
               </span>
@@ -682,9 +687,9 @@ function QuestionForm({ initial, chapters, limits, busy, serverError, conflict, 
             tone="error"
             action={
               conflict ? (
-                <Btn variant="outline" size="xs" onClick={onReopenLatest}>
+                <button type="button" className="btn btn--outline btn--xs" onClick={onReopenLatest}>
                   افتح أحدث نسخة
-                </Btn>
+                </button>
               ) : null
             }
           >
@@ -694,12 +699,12 @@ function QuestionForm({ initial, chapters, limits, busy, serverError, conflict, 
         {leaving && <Notice tone="warn">لديك تغييرات لم تُحفظ. اضغط «تجاهل التغييرات» للخروج دون حفظ.</Notice>}
       </div>
       <div className="dialog__actions">
-        <Btn variant="quiet" onClick={cancel} disabled={busy}>
+        <button type="button" className="btn btn--quiet" onClick={cancel} disabled={busy}>
           {leaving ? 'تجاهل التغييرات' : 'إلغاء'}
-        </Btn>
-        <Btn variant="primary" type="submit" disabled={busy}>
+        </button>
+        <button type="submit" className="btn btn--primary" disabled={busy}>
           {busy ? 'جارٍ الحفظ…' : 'حفظ السؤال'}
-        </Btn>
+        </button>
       </div>
     </form>
   );
@@ -753,12 +758,12 @@ function ChapterForm({ initial, limits, busy, serverError, onSave, onCancel }) {
         {serverError && <Notice tone="error">{serverError}</Notice>}
       </div>
       <div className="dialog__actions">
-        <Btn variant="quiet" onClick={onCancel} disabled={busy}>
+        <button type="button" className="btn btn--quiet" onClick={onCancel} disabled={busy}>
           إلغاء
-        </Btn>
-        <Btn variant="primary" type="submit" disabled={busy}>
+        </button>
+        <button type="submit" className="btn btn--primary" disabled={busy}>
           {busy ? 'جارٍ الحفظ…' : 'حفظ الفصل'}
-        </Btn>
+        </button>
       </div>
     </form>
   );
@@ -789,9 +794,9 @@ function HistoryView({ history, busy, onRevert, onClose }) {
                   {typeLabel(snap.type)} · الصحيحة: {answerSummary(snap)} · {count((snap.options || []).length, 'option')}
                 </p>
                 {i > 0 && (
-                  <Btn variant="outline" size="xs" disabled={busy} onClick={() => onRevert(it)}>
+                  <button className="btn btn--outline btn--xs" type="button" disabled={busy} onClick={() => onRevert(it)}>
                     استعادة هذه النسخة
-                  </Btn>
+                  </button>
                 )}
               </li>
             );
@@ -799,9 +804,9 @@ function HistoryView({ history, busy, onRevert, onClose }) {
         </ol>
       </div>
       <div className="dialog__actions">
-        <Btn variant="quiet" onClick={onClose} disabled={busy}>
+        <button type="button" className="btn btn--quiet" onClick={onClose} disabled={busy}>
           إغلاق
-        </Btn>
+        </button>
       </div>
     </div>
   );
@@ -822,9 +827,9 @@ function RetiredPanel({ retired, busy, onRestoreChapter, onRestoreQuestion }) {
                 <span className="retired__text">
                   <strong>{c.title}</strong> <span className="muted small">({count(c.questionCount, 'question')}، أُوقف {dateTime(c.retiredAt)})</span>
                 </span>
-                <Btn variant="outline" size="xs" disabled={busy} onClick={() => onRestoreChapter(c)}>
+                <button className="btn btn--outline btn--xs" type="button" disabled={busy} onClick={() => onRestoreChapter(c)}>
                   استعادة الفصل
-                </Btn>
+                </button>
               </li>
             ))}
           </ul>
@@ -843,9 +848,9 @@ function RetiredPanel({ retired, busy, onRestoreChapter, onRestoreQuestion }) {
                     {q.chapterRetired ? '، فصله موقوف: استعد الفصل أولًا' : ''})
                   </span>
                 </span>
-                <Btn variant="outline" size="xs" disabled={busy || q.chapterRetired} onClick={() => onRestoreQuestion(q)}>
+                <button className="btn btn--outline btn--xs" type="button" disabled={busy || q.chapterRetired} onClick={() => onRestoreQuestion(q)}>
                   استعادة
-                </Btn>
+                </button>
               </li>
             ))}
           </ul>

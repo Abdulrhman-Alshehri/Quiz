@@ -236,7 +236,7 @@ try {
 
   // ---------- end ----------
   await admin.getByRole('button', { name: 'إنهاء الجلسة', exact: true }).click();
-  await admin.getByRole('alertdialog').getByRole('button', { name: 'إنهاء الجلسة', exact: true }).click();
+  await admin.getByRole('dialog').getByRole('button', { name: 'إنهاء الجلسة', exact: true }).click();
   await p2.page.getByText('ترتيبك النهائي').waitFor({ timeout: 15000 });
   check('phones show final position after the session ends', true);
   await shot(p2.page, '18-phone-final');

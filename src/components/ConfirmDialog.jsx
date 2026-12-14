@@ -1,79 +1,67 @@
-import { useEffect, useState } from 'react';
-import {
-  GlassDialog,
-  GlassDialogClose,
-  GlassDialogContent,
-  GlassDialogDescription,
-  GlassDialogFooter,
-  GlassDialogTitle,
-} from '@/components/liquid-glass/glass-dialog';
+import { useEffect, useRef, useState } from 'react';
 
 // Arabic keyboards give two forms of some letters; compare the typed word loosely.
 const normalize = (text) => String(text || '').trim().replace(/ى/g, 'ي').replace(/[أإآ]/g, 'ا');
 
-/**
- * Confirmation for anything that changes results, as a Liquid Glass alert (GlassDialog, "rise"):
- * a press outside does not close it, focus starts on Cancel, Escape cancels. Optionally asks for a
- * typed word. The confirming button submits the form and the page closes the dialog when the work
- * is done; while it runs (busy) the dialog cannot be closed.
- */
+/** Modal confirmation for anything that changes results. Optionally asks for a typed word. */
 export function ConfirmDialog({ open, title, children, confirmLabel, requireText, tone = 'danger', busy, onConfirm, onCancel }) {
+  const ref = useRef(null);
   const [typed, setTyped] = useState('');
+
   useEffect(() => {
-    if (open) setTyped('');
+    const dialog = ref.current;
+    if (!dialog) return;
+    if (open && !dialog.open) {
+      setTyped('');
+      if (typeof dialog.showModal === 'function') dialog.showModal();
+      else dialog.setAttribute('open', '');
+    } else if (!open && dialog.open) {
+      if (typeof dialog.close === 'function') dialog.close();
+      else dialog.removeAttribute('open');
+    }
   }, [open]);
 
   const ready = !requireText || normalize(typed) === normalize(requireText);
   return (
-    <GlassDialog
-      alert
-      open={!!open}
-      onOpenChange={(next, details) => {
-        if (next) return;
-        if (busy) {
-          details.cancel();
-          return;
-        }
-        onCancel();
+    <dialog
+      ref={ref}
+      className="dialog"
+      aria-labelledby="dialog-title"
+      onCancel={(e) => {
+        e.preventDefault();
+        if (!busy) onCancel();
       }}
     >
-      <GlassDialogContent className="confirm-pane">
-        <GlassDialogTitle>{title}</GlassDialogTitle>
-        <GlassDialogDescription render={<div />} className="confirm-pane__body">
-          {children}
-        </GlassDialogDescription>
-        <form
-          className="flex flex-col gap-4"
-          onSubmit={(e) => {
-            e.preventDefault();
-            if (ready && !busy) onConfirm();
-          }}
-        >
-          {requireText && (
-            <label className="field">
-              <span className="field__label">اكتب «{requireText}» للتأكيد</span>
-              <input
-                className="-mx-2 h-12 rounded-full bg-current/8 px-5 outline-none placeholder:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#134a9c]"
-                value={typed}
-                onChange={(e) => setTyped(e.target.value)}
-                autoComplete="off"
-                spellCheck={false}
-              />
-            </label>
-          )}
-          <GlassDialogFooter>
-            <GlassDialogClose disabled={busy}>إلغاء</GlassDialogClose>
-            <GlassDialogClose
-              type="submit"
-              variant="solid"
-              className={tone === 'danger' ? 'bg-[#dc2626]! group-data-[glass-tone=dark]/glass:bg-[#dc2626]!' : 'bg-[#134a9c]! group-data-[glass-tone=dark]/glass:bg-[#134a9c]!'}
-              disabled={!ready || busy}
-            >
-              {busy ? 'جارٍ التنفيذ…' : confirmLabel}
-            </GlassDialogClose>
-          </GlassDialogFooter>
-        </form>
-      </GlassDialogContent>
-    </GlassDialog>
+      <form
+        method="dialog"
+        onSubmit={(e) => {
+          e.preventDefault();
+          if (ready && !busy) onConfirm();
+        }}
+      >
+        <h2 id="dialog-title" className="dialog__title">{title}</h2>
+        <div className="dialog__body">{children}</div>
+        {requireText && (
+          <label className="field">
+            <span className="field__label">اكتب «{requireText}» للتأكيد</span>
+            <input
+              className="input"
+              value={typed}
+              onChange={(e) => setTyped(e.target.value)}
+              autoComplete="off"
+              spellCheck={false}
+            />
+          </label>
+        )}
+        <div className="dialog__actions">
+          <button type="button" className="btn btn--quiet" onClick={onCancel} disabled={busy}>
+            إلغاء
+          </button>
+          <button type="submit" className={`btn ${tone === 'danger' ? 'btn--danger' : 'btn--primary'}`} disabled={!ready || busy}>
+            {busy ? 'جارٍ التنفيذ…' : confirmLabel}
+          </button>
+        </div>
+      </form>
+    </dialog>
   );
 }
