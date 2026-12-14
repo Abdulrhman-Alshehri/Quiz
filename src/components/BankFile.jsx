@@ -5,6 +5,7 @@ import { downloadJson } from '../utils/csv';
 import { count, fileStamp } from '../utils/format';
 import { ConfirmDialog } from './ConfirmDialog';
 import { Notice } from './ui';
+import { Btn } from './Btn';
 
 // Download the bank as JSON, or replace it from a JSON file. The file holds the
 // answer key, so it must stay out of shared folders and the public repository.
@@ -74,12 +75,12 @@ export function BankFileActions({ token, bank, onImported, onAuthError }) {
   return (
     <>
       <div className="btn-row">
-        <button className="btn btn--outline btn--s" type="button" disabled={!bank} onClick={download}>
+        <Btn variant="outline" size="s" disabled={!bank} onClick={download}>
           تنزيل البنك (JSON)
-        </button>
-        <button className="btn btn--outline btn--s" type="button" onClick={() => fileRef.current && fileRef.current.click()}>
+        </Btn>
+        <Btn variant="outline" size="s" onClick={() => fileRef.current && fileRef.current.click()}>
           استيراد بنك من ملف
-        </button>
+        </Btn>
         <input ref={fileRef} type="file" accept="application/json,.json" hidden onChange={pick} data-testid="bank-file" />
       </div>
       <p className="muted small">الملف المنزّل يحتوي على الإجابات الصحيحة. احفظه بعيدًا عن المجلدات المشتركة والمستودع العام.</p>

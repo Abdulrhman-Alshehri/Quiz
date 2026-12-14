@@ -64,7 +64,8 @@ Create sessions; open and close joining; show the QR code and links; start chapt
 ```
 src/
   pages/          Landing, Join, Play (participant), Screen (projector), AdminHome, AdminSession, AdminBank (editor), Setup
-  components/     Plate (join code), Timer, Options, QrCode, Leaderboard, ConfirmDialog, Modal, BankFile, DurationChoice, ui
+  components/     Plate (join code), Timer, Options, QrCode, Leaderboard, ConfirmDialog, Modal, BankFile, DurationChoice, Btn, ui
+  components/liquid-glass/   Liquid Glass UI (github.com/bilalgursen/liquid-glass, MIT), copied verbatim: never edit these files
   lib/            api (database functions), useFeed (Realtime + polling), clock, router, storage, errors
   utils/          scoring (mirror of the database formula), bank (editor rules), csv (safe export), exports, names, format
 supabase/migrations/   SQL for tables, security and functions (apply in file-name order)
@@ -76,6 +77,10 @@ tests/e2e/             Browser tests: a live session (25 checks) and the editor 
 docs/                  Facilitator guide, test checklist, go-live runbook for the question editor
 .github/workflows/     Build and deploy to GitHub Pages
 ```
+
+### The glass look
+
+Buttons, answer cards, big-screen tiles, the timer card, the lobby and late-join QR cards, leaderboard rows and the confirmation dialogs are Liquid Glass components (WebGL2). They need React 19, Tailwind CSS v4 (`src/glass.css`: theme and utilities only, no preflight, so `styles.css` keeps its look) and the `@/` alias (`vite.config.js`). Every button goes through `components/Btn.jsx`. On a device without WebGL2, or with reduced motion, the kit shows its own plain frosted CSS look; there is no fallback of our own. To update the kit, copy `src/components/liquid-glass` again from its repository, whole and unchanged.
 
 ---
 

@@ -12,6 +12,7 @@ import { Leaderboard } from '../components/Leaderboard';
 import { Timer, timerState } from '../components/Timer';
 import { ConnectionBadge, Spinner } from '../components/ui';
 import { count, typeLabel } from '../utils/format';
+import { GlassCard } from '@/components/liquid-glass';
 
 // Projector view. It never receives the answer key before the reveal and shows
 // only the top of the leaderboard, so nobody is ranked last in front of the room.
@@ -119,11 +120,11 @@ export default function Screen({ code }) {
         <ConnectionBadge connection={feed.connection} />
       </footer>
       {showCornerQr && (
-        <aside className="screen__corner" aria-label="للمنضمين متأخرين">
+        <GlassCard material="tinted" role="complementary" className="screen__corner rounded-[16px] bg-white" aria-label="للمنضمين متأخرين">
           <p className="screen__corner-label">تأخرت؟ امسح للانضمام</p>
           <QrCode value={url} size={112} label="رمز QR للانضمام إلى هذه المسابقة" />
           <Plate code={session.code} size="xs" />
-        </aside>
+        </GlassCard>
       )}
     </main>
   );
@@ -155,7 +156,7 @@ function Lobby({ data, url, upcoming }) {
         </ol>
         <p className="lobby__note">لا حاجة إلى حساب: امسح الرمز واكتب اسمك وابدأ.</p>
       </div>
-      <div className="lobby__card">
+      <GlassCard material="tinted" className="lobby__card rounded-[24px] bg-white">
         <div className="lobby__qr">
           <QrCode value={url} size={440} fluid label="رمز QR للانضمام إلى هذه المسابقة" />
         </div>
@@ -164,7 +165,7 @@ function Lobby({ data, url, upcoming }) {
           أو افتح <bdi dir="ltr">{site}</bdi>
         </p>
         <Plate code={data.session.code} size="l" caption="رمز الانضمام" />
-      </div>
+      </GlassCard>
       <div className="lobby__people">
         <p className="lobby__count">
           عدد المنضمين <strong>{data.participantCount}</strong>
@@ -210,12 +211,12 @@ function QuestionBoard({ data, now }) {
     <section className="qboard">
       <div className="qboard__main">
         <h1 className="qboard__text">{q.text}</h1>
-        <div className="qboard__side">
+        <GlassCard className="qboard__side rounded-[20px]">
           <Timer question={q} now={now} size="l" />
           <p className="qboard__answered">
             <strong>{q.answeredCount}</strong> من {data.participantCount} أجابوا
           </p>
-        </div>
+        </GlassCard>
       </div>
       {q.type === 'multiple' && <p className="qboard__hint">اختر كل الإجابات الصحيحة، ثم اضغط «تأكيد الإجابة»</p>}
       {t.phase === 'leadin' ? (

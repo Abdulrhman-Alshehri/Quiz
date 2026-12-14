@@ -3,6 +3,7 @@ import { api } from '../lib/api';
 import { QuizError, messageFor } from '../lib/errors';
 import { BluePage } from '../components/Brand';
 import { Notice } from '../components/ui';
+import { Btn } from '../components/Btn';
 
 export default function AdminLogin({ onSignedIn, reason }) {
   const [passcode, setPasscode] = useState('');
@@ -47,9 +48,9 @@ export default function AdminLogin({ onSignedIn, reason }) {
           />
         </label>
         {error && <Notice tone="error">{messageFor(error)}</Notice>}
-        <button className="btn btn--primary btn--block" type="submit" disabled={busy || !passcode}>
+        <Btn variant="primary" block  type="submit" disabled={busy || !passcode}>
           {busy ? 'جارٍ الدخول…' : 'دخول'}
-        </button>
+        </Btn>
         <p className="muted small">يبقى الدخول 12 ساعة على هذا المتصفح. سجل الخروج إذا كان الجهاز مشتركًا.</p>
         <a className="link" href="#/">العودة إلى الصفحة الرئيسية</a>
       </form>
