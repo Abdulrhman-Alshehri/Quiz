@@ -1,7 +1,7 @@
 /* NPS Live Quiz in the Almajdouie deck style, Arabic and right to left.
    Brand blue for bands, title and section pages; light grey content pages with
-   white cards, thin borders and soft shadows; blue numbered circles; Calibri
-   (Carlito where Calibri is not installed). Red, amber and green keep their NPS
+   white cards, thin borders and soft shadows; blue numbered circles; Ablaj, the brand
+   typeface, for Arabic and English. Red, amber and green keep their NPS
    meaning here too: wrong, time-out and right. Answer options also carry a
    letter and a shape, so nothing depends on colour alone. */
 
@@ -36,8 +36,8 @@
   --opt-e: #be185d;
   --opt-f: #475569;
 
-  /* Latin letters and digits in Calibri (or Carlito); Arabic in IBM Plex Sans Arabic. */
-  --font: Calibri, Carlito, 'IBM Plex Sans Arabic', 'Segoe UI', 'Geeza Pro', Tahoma, Arial, sans-serif;
+  /* Ablaj, the brand typeface, for Arabic and English (src/fonts.css). */
+  --font: 'Ablaj', 'Segoe UI', 'Geeza Pro', Tahoma, Arial, sans-serif;
   --mono: Consolas, ui-monospace, 'SFMono-Regular', Menlo, monospace;
   --radius: 8px;
   --radius-s: 6px;
