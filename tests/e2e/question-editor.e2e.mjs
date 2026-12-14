@@ -207,7 +207,7 @@ try {
   });
   check('editor: questions move up and down', true);
   await card.getByRole('button', { name: 'إيقاف السؤال 2' }).click();
-  await admin.getByRole('dialog').getByRole('button', { name: 'إيقاف السؤال' }).click();
+  await admin.getByRole('alertdialog').getByRole('button', { name: 'إيقاف السؤال' }).click();
   await admin.waitForFunction(() => {
     const c = [...document.querySelectorAll('.chapter-card')].find((x) => x.innerText.includes('[Test] فصل الأنواع'));
     return c && c.querySelectorAll('.qrow').length === 2;
@@ -314,7 +314,7 @@ try {
     (await p1.locator('.opt--multi').count()) === 5 && (await p1.getByRole('button', { name: /تأكيد الإجابة/ }).isDisabled()));
   for (const id of ['A', 'C', 'E']) await p1.locator(`.opt[data-option="${id}"]`).click();
   check('multiple choice: ticked options are marked and counted on the button',
-    (await p1.locator('.opt.is-checked').count()) === 3 && /تأكيد الإجابة \(3\)/.test(await p1.getByRole('button', { name: /تأكيد الإجابة/ }).innerText()));
+    (await p1.locator('.opt.is-checked').count()) === 3 && (await appears(p1.getByRole('button', { name: 'تأكيد الإجابة (3)', exact: true }), 5000)));
   await shot(p1, '09-phone-multiple-ticked');
   await p1.getByRole('button', { name: /تأكيد الإجابة/ }).click();
   for (const id of ['A', 'C']) await p2.locator(`.opt[data-option="${id}"]`).click();
@@ -353,14 +353,14 @@ try {
   check('question analysis lists the type and every right answer', /اختيار متعدد/.test(items) && /صح أو خطأ/.test(items) && /أ، ج، هـ/.test(items));
 
   await admin.getByRole('button', { name: 'إنهاء الجلسة', exact: true }).click();
-  await admin.getByRole('dialog').getByRole('button', { name: 'إنهاء الجلسة', exact: true }).click();
+  await admin.getByRole('alertdialog').getByRole('button', { name: 'إنهاء الجلسة', exact: true }).click();
   await p1.getByText('ترتيبك النهائي').waitFor({ timeout: 15000 });
 
   // ---------- leave the bank as it was: retire the test chapter ----------
   await admin.goto(`${BASE}#/admin/bank`);
   await card.waitFor({ timeout: 15000 });
   await card.getByRole('button', { name: 'إيقاف الفصل' }).click();
-  await admin.getByRole('dialog').getByRole('button', { name: 'إيقاف الفصل' }).click();
+  await admin.getByRole('alertdialog').getByRole('button', { name: 'إيقاف الفصل' }).click();
   await admin.waitForFunction((n) => document.querySelectorAll('.chapter-card').length === n, chaptersBefore);
   check('cleanup: the test chapter is retired and the bank is ready', await admin.getByText('البنك جاهز.').isVisible());
 } catch (e) {

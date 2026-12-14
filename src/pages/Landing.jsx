@@ -1,5 +1,6 @@
 import { BluePage } from '../components/Brand';
 import { NpsScale } from '../components/ui';
+import { Btn } from '../components/Btn';
 
 // Start page in the style of the deck's title slide.
 export default function Landing({ notFound = false }) {
@@ -15,12 +16,12 @@ export default function Landing({ notFound = false }) {
       <p className="landing__meta">ورشة تعريف مستشاري الخدمة بمؤشر NPS | مسابقة قصيرة على جوالك بعد كل فصل</p>
       <NpsScale />
       <div className="landing__actions">
-        <a className="btn btn--primary btn--xl" href="#/join">
+        <Btn variant="primary" size="xl" href="#/join">
           انضم إلى المسابقة
-        </a>
-        <a className="btn btn--outline btn--xl" href="#/admin">
+        </Btn>
+        <Btn variant="outline" size="xl" href="#/admin">
           لوحة تحكم المقدم
-        </a>
+        </Btn>
       </div>
       <ol className="landing__how">
         <li>

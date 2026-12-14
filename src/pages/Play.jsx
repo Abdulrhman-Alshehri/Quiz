@@ -10,6 +10,7 @@ import { OptionButton } from '../components/Options';
 import { Timer, timerState } from '../components/Timer';
 import { ConnectionBadge, Notice, Spinner, VisuallyHidden } from '../components/ui';
 import { count, optionLetters, percent, points, seconds, typeLabel } from '../utils/format';
+import { Btn } from '../components/Btn';
 
 export default function Play({ query }) {
   const sessionId = query.get('s') || lastSeatSessionId();
@@ -27,7 +28,7 @@ function NoSeat() {
     <BluePage>
       <h1 className="h1">انضم أولًا</h1>
       <p className="lead">هذا الجوال لم ينضم إلى مسابقة بعد. جارٍ فتح صفحة الانضمام…</p>
-      <a className="btn btn--primary btn--xl" href="#/join">انضم إلى المسابقة</a>
+      <Btn variant="primary" size="xl" href="#/join">انضم إلى المسابقة</Btn>
     </BluePage>
   );
 }
@@ -80,16 +81,14 @@ function Game({ seat }) {
       <BluePage>
         <h1 className="h1">{feed.error.code === 'PARTICIPANT_REMOVED' ? 'أُزيل اسمك من هذه المسابقة' : 'لم يُعثر على مكانك'}</h1>
         <p className="lead">{messageFor(feed.error)}</p>
-        <button
-          className="btn btn--primary btn--block btn--xl"
-          type="button"
+        <Btn variant="primary" size="xl" block
           onClick={() => {
             clearSeat(seat.sessionId);
             navigate(`/join?code=${encodeURIComponent(seat.code)}`);
           }}
         >
           انضم مرة أخرى
-        </button>
+        </Btn>
       </BluePage>
     );
   }
@@ -307,14 +306,11 @@ function QuestionView({ q, chapter, now, pending, onAnswer, feedbackMode }) {
             ))}
           </div>
           {multi && !mine && (
-            <button
-              className="btn btn--primary btn--block btn--xl q__confirm"
-              type="button"
+            <Btn variant="primary" size="xl" block className="q__confirm"
               disabled={!canAnswer || picked.length === 0 || sending}
-              onClick={confirm}
-            >
+              onClick={confirm}>
               تأكيد الإجابة{picked.length ? ` (${picked.length})` : ''}
-            </button>
+            </Btn>
           )}
         </>
       )}
