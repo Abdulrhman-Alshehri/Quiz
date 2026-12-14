@@ -123,7 +123,7 @@ p {
   overflow-wrap: anywhere;
 }
 
-a:not([data-glass-host]) {
+a {
   color: inherit;
 }
 
@@ -2712,99 +2712,4 @@ select.input {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-}
-
-/* ---------- Liquid Glass ----------
-   The glass components (src/components/liquid-glass) bend and frost what lies behind them,
-   so the pages get a background with some depth in the brand blues. Cards that became glass
-   (answers, big-screen tiles, timer, lobby card, late-join corner, leaderboard rows) drop their
-   own white fill, border and shadow: the glass is their face now. Without WebGL2 the kit
-   shows its own frosted CSS look in their place. */
-body,
-.screen {
-  background:
-    radial-gradient(70vmax 55vmax at 100% 0%, rgba(19, 74, 156, 0.22), transparent 62%),
-    radial-gradient(60vmax 50vmax at 0% 100%, rgba(157, 182, 222, 0.55), transparent 65%),
-    radial-gradient(40vmax 30vmax at 15% 20%, rgba(207, 224, 255, 0.7), transparent 70%),
-    var(--page);
-}
-.surface-blue,
-.screen.on-blue,
-body:has(.surface-blue) {
-  background:
-    radial-gradient(70vmax 55vmax at 100% 0%, rgba(77, 132, 214, 0.55), transparent 60%),
-    radial-gradient(60vmax 50vmax at 0% 100%, rgba(8, 34, 80, 0.75), transparent 65%),
-    radial-gradient(35vmax 28vmax at 20% 15%, rgba(157, 182, 222, 0.35), transparent 70%),
-    var(--blue);
-}
-
-/* Buttons: the glass gives the shape; these keep link buttons from looking like links. */
-.btn-glass {
-  text-decoration: none;
-  line-height: 1.2;
-}
-.btn-glass--primary {
-  color: var(--primary-fg);
-}
-.btn-glass--danger {
-  color: #fff;
-}
-
-/* Answers on phones: the card is glass, the button inside carries the states. */
-.opt-card {
-  min-width: 0;
-}
-.opt-card .opt {
-  border-color: transparent;
-  border-radius: inherit;
-  background: transparent;
-  box-shadow: none;
-}
-.opt-card .opt.is-selected {
-  border-color: var(--blue);
-  background: rgba(19, 74, 156, 0.12);
-  box-shadow: none;
-}
-.opt-card .opt.is-correct,
-.opt-card .opt.is-correct-mine {
-  border-color: var(--green);
-  background: rgba(22, 163, 74, 0.14);
-}
-.opt-card .opt.is-wrong {
-  border-color: var(--red);
-  background: rgba(220, 38, 38, 0.12);
-}
-.opt-card.is-other,
-.opt-card.is-dim {
-  opacity: 0.55;
-}
-.opt-card .opt.is-other,
-.opt-card .opt.is-dim {
-  opacity: 1;
-}
-
-/* Big-screen pieces that are glass cards now. The lobby card and the late-join corner hold a
-   QR code, so they are white tinted glass (their own white background is the tint). */
-.tile[data-glass-host],
-.qboard__side[data-glass-host],
-.board__row[data-glass-host] {
-  border-color: transparent;
-  background: transparent;
-  box-shadow: none;
-}
-.tile[data-glass-host].is-correct {
-  border-color: var(--green);
-  background: rgba(22, 163, 74, 0.14);
-}
-.board__item {
-  min-width: 0;
-}
-.board__row[data-glass-host].is-me {
-  border: 2px solid var(--blue);
-}
-.confirm-pane__body > p {
-  margin: 0 0 0.5em;
-}
-.confirm-pane__body > p:last-child {
-  margin-bottom: 0;
 }

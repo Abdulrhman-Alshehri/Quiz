@@ -1,4 +1,3 @@
-import { GlassCard } from '@/components/liquid-glass';
 import { count, optionLetter } from '../utils/format';
 
 // Answer options: white cards with a coloured badge holding a shape and an
@@ -41,10 +40,7 @@ export function OptionButton({ option, state = 'idle', disabled, onSelect, hotke
   const a11y = ticking
     ? { role: 'checkbox', 'aria-checked': state === 'checked' }
     : { 'aria-pressed': state === 'selected' || state === 'correct-mine' || state === 'wrong' };
-  // The answer sits on a card of frosted glass (GlassCard, "hold"); the button inside keeps
-  // every state, label and test hook it had.
   return (
-    <GlassCard className={`opt-card rounded-[16px] is-${state}`}>
     <button
       type="button"
       className={`opt opt--${option.id.toLowerCase()} is-${state}${multi ? ' opt--multi' : ''}`}
@@ -70,7 +66,6 @@ export function OptionButton({ option, state = 'idle', disabled, onSelect, hotke
       {state === 'wrong' && <span className="opt__flag" aria-hidden="true">✕</span>}
       {hotkey && <span className="opt__key" aria-hidden="true">{hotkey}</span>}
     </button>
-    </GlassCard>
   );
 }
 
@@ -79,8 +74,8 @@ export function OptionTile({ option, revealed, correct, count: n, total }) {
   const share = total > 0 ? Math.round((100 * (n || 0)) / total) : 0;
   const letter = optionLetter(option.id);
   return (
-    <GlassCard
-      className={`tile rounded-[16px] tile--${option.id.toLowerCase()} ${revealed ? (correct ? 'is-correct' : 'is-dim') : ''}`}
+    <div
+      className={`tile tile--${option.id.toLowerCase()} ${revealed ? (correct ? 'is-correct' : 'is-dim') : ''}`}
       data-option={option.id}
       aria-label={`${letter}: ${option.text}${revealed ? `${correct ? '، إجابة صحيحة' : ''}، ${count(n || 0, 'answer')}` : ''}`}
     >
@@ -98,6 +93,6 @@ export function OptionTile({ option, revealed, correct, count: n, total }) {
           </span>
         </span>
       )}
-    </GlassCard>
+    </div>
   );
 }

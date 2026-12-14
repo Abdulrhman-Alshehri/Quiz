@@ -8,7 +8,6 @@ import { QuizError } from '../lib/errors';
 import { BluePage } from '../components/Brand';
 import { Plate } from '../components/Plate';
 import { Notice, Spinner } from '../components/ui';
-import { Btn } from '../components/Btn';
 
 export default function Join({ query }) {
   const codeParam = (query.get('code') || '').trim().toUpperCase();
@@ -106,9 +105,9 @@ export default function Join({ query }) {
               placeholder="ABC 234"
             />
           </label>
-          <Btn variant="primary" size="xl" block  type="submit">
+          <button className="btn btn--primary btn--block btn--xl" type="submit">
             ابحث عن المسابقة
-          </Btn>
+          </button>
         </form>
       </BluePage>
     );
@@ -131,17 +130,19 @@ export default function Join({ query }) {
               مرحبًا بعودتك، <bdi>{seat.displayName}</bdi>
             </h2>
             <p className="muted">لهذا الجوال مكان محفوظ في هذه المسابقة، وإجاباتك محفوظة.</p>
-            <Btn variant="primary" size="xl" block onClick={() => navigate(`/play?s=${seat.sessionId}`)}>
+            <button className="btn btn--primary btn--block btn--xl" type="button" onClick={() => navigate(`/play?s=${seat.sessionId}`)}>
               تابع باسم <bdi>{seat.displayName}</bdi>
-            </Btn>
-            <Btn variant="quiet" block
+            </button>
+            <button
+              className="btn btn--quiet btn--block"
+              type="button"
               onClick={() => {
                 clearSeat(seat.sessionId);
                 setSeat(null);
               }}
             >
               انضم باسم آخر
-            </Btn>
+            </button>
           </section>
         )}
 
@@ -170,9 +171,9 @@ export default function Join({ query }) {
               </span>
             </label>
             {error && <Notice tone="error">{messageFor(error)}</Notice>}
-            <Btn variant="primary" size="xl" block  type="submit" disabled={busy}>
+            <button className="btn btn--primary btn--block btn--xl" type="submit" disabled={busy}>
               {busy ? 'جارٍ الانضمام…' : 'انضم الآن'}
-            </Btn>
+            </button>
           </form>
         )}
       </div>
