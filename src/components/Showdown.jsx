@@ -163,8 +163,8 @@ export function Showdown({ rows = [], total = 0, playKey, title, kicker }) {
         <p className="showdown__empty">لم يسجل أحد نقاطًا بعد.</p>
       ) : (
         <>
-          <p className="showdown__tease" aria-hidden={stage !== 'build' && stage !== 'drum'}>
-            {stage === 'build' ? 'من سيصعد إلى المنصة؟' : stage === 'drum' ? 'والمركز الأول…' : ''}
+          <p className="showdown__tease" aria-hidden={stage !== 'drum'}>
+            {stage === 'drum' ? 'والمركز الأول؟' : ''}
           </p>
           <ol className="showdown__podium" aria-label="المراكز الثلاثة الأولى">
             {second && <Place row={second} place={2} shown={at('second')} />}
