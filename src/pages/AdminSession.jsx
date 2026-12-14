@@ -18,6 +18,7 @@ import { QrCode } from '../components/QrCode';
 import { Timer } from '../components/Timer';
 import { ConnectionBadge, Notice, Spinner } from '../components/ui';
 import AdminLogin from './AdminLogin';
+import { Btn } from '../components/Btn';
 
 // Typed before a reset. The database still receives its own fixed confirmation value.
 const CONFIRM_WORD = 'تصفير';
@@ -215,9 +216,9 @@ function Console({ token, sessionId, onSignOut }) {
           <bdi>{s.title}</bdi>
         </span>
         <ConnectionBadge connection={feed.connection} />
-        <a className="btn btn--outline btn--s" href={screenUrl(s.code)} target="_blank" rel="noopener">
+        <Btn variant="outline" size="s" href={screenUrl(s.code)} target="_blank" rel="noopener">
           فتح الشاشة الكبيرة
-        </a>
+        </Btn>
       </header>
 
       <div className="console__grid">
@@ -242,43 +243,42 @@ function Console({ token, sessionId, onSignOut }) {
           )}
 
           {action && (
-            <button
-              className={`btn btn--xl btn--block ${action.strong ? 'btn--primary' : 'btn--outline'}`}
-              type="button"
+            <Btn
+              variant={action.strong ? 'primary' : 'outline'}
+              size="xl"
+              block
               disabled={busy}
               onClick={() => doAction(action)}
             >
               {action.label}
-            </button>
+            </Btn>
           )}
 
           <div className="btn-row">
             {s.phase === 'question' && !s.paused && (
-              <button className="btn btn--outline btn--s" type="button" disabled={busy} onClick={() => run(() => api.admin.pause(token, sessionId))}>
+              <Btn variant="outline" size="s" disabled={busy} onClick={() => run(() => api.admin.pause(token, sessionId))}>
                 إيقاف مؤقت
-              </button>
+              </Btn>
             )}
             {s.phase === 'question' && s.paused && (
-              <button className="btn btn--primary btn--s" type="button" disabled={busy} onClick={() => run(() => api.admin.resume(token, sessionId))}>
+              <Btn variant="primary" size="s" disabled={busy} onClick={() => run(() => api.admin.resume(token, sessionId))}>
                 استئناف
-              </button>
+              </Btn>
             )}
             {!ended && (
-              <button
-                className="btn btn--outline btn--s"
-                type="button"
+              <Btn variant="outline" size="s"
                 disabled={busy}
                 onClick={() =>
                   run(() => api.admin.setRegistration(token, sessionId, !s.registrationOpen), s.registrationOpen ? 'تم إغلاق الانضمام.' : 'تمت إعادة فتح الانضمام.')
                 }
               >
                 {s.registrationOpen ? 'إغلاق الانضمام' : 'إعادة فتح الانضمام'}
-              </button>
+              </Btn>
             )}
             {active && active.status === 'open' && s.phase !== 'question' && active.revealedCount < active.questionCount && (
-              <button className="btn btn--quiet btn--s" type="button" disabled={busy} onClick={() => setConfirm({ kind: 'skip', chapter: active })}>
+              <Btn variant="quiet" size="s" disabled={busy} onClick={() => setConfirm({ kind: 'skip', chapter: active })}>
                 تخطي بقية هذا الفصل
-              </button>
+              </Btn>
             )}
           </div>
 
@@ -331,14 +331,14 @@ function Console({ token, sessionId, onSignOut }) {
                   </span>
                   <span className="console-chapters__actions">
                     {canStart && (
-                      <button className="btn btn--outline btn--s" type="button" disabled={busy} onClick={() => run(() => api.admin.startChapter(token, sessionId, c.id))}>
+                      <Btn variant="outline" size="s" disabled={busy} onClick={() => run(() => api.admin.startChapter(token, sessionId, c.id))}>
                         {c.status === 'open' ? 'متابعة' : 'ابدأ'}
-                      </button>
+                      </Btn>
                     )}
                     {!ended && c.status !== 'locked' && (
-                      <button className="btn btn--quiet btn--s" type="button" disabled={busy} onClick={() => setConfirm({ kind: 'resetChapter', chapter: c })}>
+                      <Btn variant="quiet" size="s" disabled={busy} onClick={() => setConfirm({ kind: 'resetChapter', chapter: c })}>
                         إعادة تعيين
-                      </button>
+                      </Btn>
                     )}
                   </span>
                 </li>
@@ -351,12 +351,12 @@ function Console({ token, sessionId, onSignOut }) {
           <div className="card__head">
             <h2 id="people-title" className="h3">لوحة الصدارة</h2>
             <div className="btn-row">
-              <button className="btn btn--outline btn--s" type="button" disabled={busy} onClick={exportResults}>
+              <Btn variant="outline" size="s" disabled={busy} onClick={exportResults}>
                 تنزيل النتائج (CSV)
-              </button>
-              <button className="btn btn--outline btn--s" type="button" disabled={busy} onClick={exportItems}>
+              </Btn>
+              <Btn variant="outline" size="s" disabled={busy} onClick={exportItems}>
                 تنزيل تحليل الأسئلة (CSV)
-              </button>
+              </Btn>
             </div>
           </div>
           <p className="muted small">
@@ -376,12 +376,12 @@ function Console({ token, sessionId, onSignOut }) {
               للتصدير.
             </p>
             <div className="btn-row">
-              <button className="btn btn--outline btn--s" type="button" disabled={busy} onClick={() => setConfirm({ kind: 'resetSession' })}>
+              <Btn variant="outline" size="s" disabled={busy} onClick={() => setConfirm({ kind: 'resetSession' })}>
                 إعادة تعيين الجلسة كاملة
-              </button>
-              <button className="btn btn--danger btn--s" type="button" disabled={busy} onClick={() => setConfirm({ kind: 'end' })}>
+              </Btn>
+              <Btn variant="danger" size="s" disabled={busy} onClick={() => setConfirm({ kind: 'end' })}>
                 إنهاء الجلسة
-              </button>
+              </Btn>
             </div>
           </section>
         )}
@@ -487,9 +487,9 @@ function CopyField({ label, value }) {
       <span className="field__label">{label}</span>
       <span className="copy__row">
         <input ref={inputRef} className="input input--mono" dir="ltr" value={value} readOnly onFocus={(e) => e.target.select()} />
-        <button className="btn btn--outline btn--s" type="button" onClick={copy}>
+        <Btn variant="outline" size="s" onClick={copy}>
           {copied ? 'تم النسخ' : 'نسخ'}
-        </button>
+        </Btn>
       </span>
     </label>
   );
@@ -572,9 +572,9 @@ function PeopleTable({ rows, onRemove, ended, busy }) {
               <td className="num">{r.chaptersCompleted}</td>
               <td>
                 {!ended && (
-                  <button className="btn btn--quiet btn--xs" type="button" disabled={busy} onClick={() => onRemove(r)}>
+                  <Btn variant="quiet" size="xs" disabled={busy} onClick={() => onRemove(r)}>
                     إزالة
-                  </button>
+                  </Btn>
                 )}
               </td>
             </tr>
@@ -620,9 +620,9 @@ function SettingsCard({ settings, ended, busy, onSave }) {
             disabled={busy}
           />
           <p className="muted small">ينطبق على الأسئلة التي لم تُعرض بعد في هذه الجلسة.</p>
-          <button className="btn btn--outline btn--s" type="submit" disabled={busy}>
+          <Btn variant="outline" size="s"  type="submit" disabled={busy}>
             تطبيق المدة
-          </button>
+          </Btn>
         </form>
         <label className="field">
           <span className="field__label">إظهار الصواب والخطأ</span>

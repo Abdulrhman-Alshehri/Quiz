@@ -11,6 +11,7 @@ import { Logo } from '../components/Brand';
 import { Plate } from '../components/Plate';
 import { Notice, Spinner } from '../components/ui';
 import AdminLogin from './AdminLogin';
+import { Btn } from '../components/Btn';
 
 export default function AdminHome() {
   const { admin, signIn, signOut } = useAdminToken();
@@ -61,9 +62,9 @@ function Dashboard({ token, onSignOut }) {
         <Logo />
         <a className="admin__brand" href="#/admin">مسابقة NPS المباشرة</a>
         <span className="admin__where">لوحة تحكم المقدم</span>
-        <button className="btn btn--quiet" type="button" onClick={signOut}>
+        <Btn variant="quiet" onClick={signOut}>
           تسجيل الخروج
-        </button>
+        </Btn>
       </header>
       <div className="admin__grid">
         <div className="admin__col">
@@ -116,9 +117,9 @@ function SessionRow({ s }) {
           {s.status === 'ended' ? 'منتهية' : s.status === 'live' ? 'جارية' : 'لم تبدأ'}
         </span>
       </div>
-      <a className="btn btn--outline btn--s" href={`#/admin/session/${s.id}`}>
+      <Btn variant="outline" size="s" href={`#/admin/session/${s.id}`}>
         فتح
-      </a>
+      </Btn>
     </li>
   );
 }
@@ -194,9 +195,9 @@ function NewSession({ token, bank, onError }) {
           </Notice>
         )}
         {error && <Notice tone="error">{messageFor(error)}</Notice>}
-        <button className="btn btn--primary" type="submit" disabled={busy}>
+        <Btn variant="primary"  type="submit" disabled={busy}>
           {busy ? 'جارٍ الإنشاء…' : 'إنشاء الجلسة'}
-        </button>
+        </Btn>
       </form>
     </section>
   );
@@ -213,9 +214,9 @@ function BankPanel({ token, bank, onReload, onError }) {
     <section className="card" aria-labelledby="bank-title">
       <div className="card__head">
         <h2 id="bank-title" className="h3">بنك الأسئلة</h2>
-        <a className="btn btn--primary btn--s" href="#/admin/bank">
+        <Btn variant="primary" size="s" href="#/admin/bank">
           تحرير الأسئلة
-        </a>
+        </Btn>
       </div>
       <p className="muted small">الجلسات الجديدة تنسخ هذه الأسئلة، والجلسات الموجودة تحتفظ بالأسئلة التي بدأت بها.</p>
       {!bank && <Spinner label="جارٍ تحميل الأسئلة…" />}
@@ -290,9 +291,9 @@ function PasscodePanel({ token, onError }) {
             <input className="input" dir="ltr" type="password" value={again} onChange={(e) => setAgain(e.target.value)} autoComplete="new-password" required />
           </label>
           {msg && <Notice tone={msg.tone}>{msg.text}</Notice>}
-          <button className="btn btn--outline" type="submit" disabled={busy}>
+          <Btn variant="outline"  type="submit" disabled={busy}>
             {busy ? 'جارٍ الحفظ…' : 'تغيير رمز المرور'}
-          </button>
+          </Btn>
         </form>
       </details>
     </section>
