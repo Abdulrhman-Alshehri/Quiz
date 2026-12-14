@@ -9,6 +9,7 @@ import '@fontsource/carlito/latin-ext-400.css';
 import '@fontsource/carlito/latin-ext-700.css';
 import '@fontsource/ibm-plex-sans-arabic/arabic-400.css';
 import '@fontsource/ibm-plex-sans-arabic/arabic-700.css';
+import './glass.css';
 import './styles.css';
 import App from './App';
 

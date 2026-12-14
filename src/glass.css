@@ -1,0 +1,33 @@
+/* Tailwind CSS v4 for the Liquid Glass components (src/components/liquid-glass).
+   Only the theme and the utilities are loaded, in cascade layers, so the site's own
+   styles.css (unlayered) keeps its look: Tailwind's preflight reset is left out on
+   purpose, and a few lines below give the glass hosts the reset they expect. */
+@layer theme, base, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities);
+
+/* The site is light only. `dark:` in the kit follows data-theme="dark", which the site never sets,
+   so a phone in dark mode does not turn the glass dark on a light page. */
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+@layer base {
+  /* What preflight would give the kit's own elements: no browser border or background on its
+     buttons, inherited font, and solid borders where a `border` class asks for one. */
+  [data-glass-host],
+  [data-glass-host] *,
+  [data-glass-host]::before,
+  [data-glass-host]::after {
+    border: 0 solid;
+  }
+  button[data-glass-host],
+  [data-glass-host] button {
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    font: inherit;
+    color: inherit;
+    letter-spacing: inherit;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+}
