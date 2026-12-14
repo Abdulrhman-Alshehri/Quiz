@@ -37,7 +37,7 @@ In the console, press **تحرير الأسئلة**. Each chapter is a card with
 | After each chapter of the deck | Press **ابدأ الفصل N** (start chapter N) | Chapter title on the big screen and phones |
 | Each question | Press **اعرض السؤال X من Y** (show question X of Y) | 4 seconds to read the question, then the answers and the timer. For multiple choice the screen says «اختر كل الإجابات الصحيحة، ثم اضغط «تأكيد الإجابة»» |
 | Timer ends | Press **اكشف الإجابة** (reveal the answer), or let automatic mode do it | Right answer(s), how the room answered and a one-line explanation |
-| After the chapter's last question | Press **اعرض نتائج الفصل N** (show chapter N results) | Leaderboard top 10; each phone shows its own score and rank |
+| After the chapter's last question | Press **اعرض نتائج الفصل N** (show chapter N results) | Leaderboard top 10 for **this chapter only** (every chapter starts from zero); each phone shows its chapter score and rank. The total of all chapters is shown when the session ends |
 | End of the workshop | Press **إنهاء الجلسة** (end session) and confirm | Final podium; every phone shows its final position |
 
 The big button in the console always shows the next step. **الوضع التلقائي** (automatic mode) reveals when time is up (or when everyone has answered) and moves on after 8 seconds.

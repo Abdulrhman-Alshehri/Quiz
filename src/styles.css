@@ -2808,3 +2808,11 @@ body:has(.surface-blue) {
 .confirm-pane__body > p:last-child {
   margin-bottom: 0;
 }
+
+/* "This chapter only" note above a chapter's leaderboard on the big screen. */
+.standings__scope {
+  margin: 0 0 clamp(8px, 1.4vh, 16px);
+  color: var(--muted);
+  font-size: clamp(15px, 1.2vw, 22px);
+  text-align: center;
+}

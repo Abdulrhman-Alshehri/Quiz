@@ -270,9 +270,14 @@ function RevealBoard({ data }) {
   );
 }
 
+// While a chapter runs, the leaderboard counts that chapter's points only; the total of
+// all chapters is shown when the session ends (leaderboardScope from the database).
 function StandingsBoard({ data }) {
   return (
     <section className="standings">
+      {data.leaderboardScope === 'chapter' && (
+        <p className="standings__scope">ترتيب هذا الفصل فقط. المجموع الكلي يظهر في نهاية المسابقة.</p>
+      )}
       <Leaderboard rows={data.leaderboard} total={data.participantCount} />
     </section>
   );
