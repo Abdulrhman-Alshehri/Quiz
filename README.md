@@ -73,6 +73,7 @@ question-bank/         Format and a template (the real bank with answers is NOT 
 tools/local-backend/   Local PostgreSQL + Data API stand-in, to run everything without the live project; upgrade check for new migrations
 tests/unit/            Vitest unit tests (scoring, editor rules, CSV safety, names)
 tests/api/             Backend test (61 checks; 104 with ALLOW_BANK_CHANGES=1 on a test backend)
+                       per_chapter_results.mjs: each chapter is ranked on its own, the end on the total (9 checks, local backend only)
 tests/e2e/             Browser tests: a live session (25 checks) and the editor with all question types (28 checks)
 docs/                  Facilitator guide, test checklist, go-live runbook for the question editor
 .github/workflows/     Build and deploy to GitHub Pages

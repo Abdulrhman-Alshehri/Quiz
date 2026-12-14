@@ -316,9 +316,11 @@ try {
   check('multiple choice: ticked options are marked and counted on the button',
     (await p1.locator('.opt.is-checked').count()) === 3 && (await appears(p1.getByRole('button', { name: 'تأكيد الإجابة (3)', exact: true }), 5000)));
   await shot(p1, '09-phone-multiple-ticked');
-  await p1.getByRole('button', { name: /تأكيد الإجابة/ }).click();
+  // The glass button swells under the pointer on purpose, so Playwright never sees it "stable"
+  // while the mouse rests on it; a phone's tap has no hover. Skip that check, not the click.
+  await p1.getByRole('button', { name: /تأكيد الإجابة/ }).click({ force: true });
   for (const id of ['A', 'C']) await p2.locator(`.opt[data-option="${id}"]`).click();
-  await p2.getByRole('button', { name: /تأكيد الإجابة/ }).click();
+  await p2.getByRole('button', { name: /تأكيد الإجابة/ }).click({ force: true });
   // Reem ticks the right set but never confirms: it is sent when time runs out.
   for (const id of ['A', 'C', 'E']) await p3.locator(`.opt[data-option="${id}"]`).click();
   await p1.getByText(/تم تسجيل إجابتك: أ، ج، هـ/).waitFor({ timeout: 10000 });
